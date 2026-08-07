@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>岩手旅行 8/8-8/10</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Shippori+Mincho:wght@600;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root{
+  --iron: #2b2924;
+  --iron-2: #3d3a33;
+  --rust: #b5502c;
+  --rust-2: #d97a4f;
+  --stone: #918a7c;
+  --stone-light: #ded6c4;
+  --paper: #efe8d8;
+  --paper-2: #e3dac4;
+  --moss: #5c6e4f;
+  --sky: #93b3b6;
+  --ink: #2b2924;
+  --ok: #5c6e4f;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background: var(--paper);
+  background-image:
+    radial-gradient(circle at 15% 8%, rgba(181,80,44,0.06), transparent 40%),
+    radial-gradient(circle at 85% 92%, rgba(92,110,79,0.07), transparent 45%);
+  color: var(--ink);
+  font-family: 'Zen Kaku Gothic New', sans-serif;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+.mono{ font-family: 'JetBrains Mono', monospace; }
+.wrap{ max-width: 760px; margin: 0 auto; padding: 0 20px 80px; }
+
+/* ---------- HERO ---------- */
+.hero{
+  position: relative;
+  background: #4a90c4;
+  padding: 56px 20px 40px;
+  overflow: hidden;
+}
+.hero-bg{
+  position:absolute; inset:0; z-index:0;
+}
+.hero-bg svg{ width:100%; height:100%; display:block; }
+.hero-scrim{
+  position:absolute; inset:0; z-index:1;
+  background: linear-gradient(180deg, rgba(30,32,26,0.55) 0%, rgba(30,32,26,0.28) 45%, rgba(30,32,26,0.55) 100%);
+}
+.hero-inner{ max-width: 760px; margin: 0 auto; position: relative; z-index:2; color: var(--paper); }
+.eyebrow{
+  display:inline-flex; align-items:center; gap:8px;
+  font-family:'JetBrains Mono', monospace;
+  font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--rust-2);
+  border: 1px solid rgba(217,122,79,0.5);
+  padding: 5px 12px; border-radius: 999px;
+  margin-bottom: 22px;
+}
+.eyebrow::before{ content:'●'; font-size:8px; color: var(--rust-2); }
+h1.title{
+  font-family: 'Shippori Mincho', serif;
+  font-weight: 800;
+  font-size: clamp(40px, 11vw, 64px);
+  margin: 0 0 6px;
+  letter-spacing: 0.03em;
+  text-shadow: 0 2px 0 rgba(0,0,0,0.3);
+}
+.title small{
+  display:block; font-family:'Zen Kaku Gothic New',sans-serif; font-weight:500;
+  font-size: 16px; color: var(--stone-light); letter-spacing:0.05em; margin-top:10px;
+}
+.hero-dates{
+  margin-top: 28px; display:flex; gap: 14px; flex-wrap:wrap;
+}
+.date-chip{
+  font-family:'JetBrains Mono',monospace; font-size: 13px;
+  background: rgba(239,232,216,0.08);
+  border: 1px solid rgba(239,232,216,0.18);
+  padding: 8px 14px; border-radius: 8px;
+  color: var(--stone-light);
+}
+.date-chip b{ color: var(--rust-2); font-weight:600; }
+.rivets{
+  position:absolute; top:16px; right:20px; display:flex; gap:6px;
+}
+.rivets span{ width:6px; height:6px; border-radius:50%; background: rgba(239,232,216,0.25); display:block; }
+
+/* ---------- SECTION LABEL ---------- */
+.plate{
+  display:inline-flex; align-items:center; gap:10px;
+  margin: 52px 0 18px;
+}
+.plate .num{
+  font-family:'JetBrains Mono',monospace;
+  font-size: 11px; color: var(--paper);
+  background: var(--iron);
+  padding: 4px 9px; border-radius: 4px;
+  letter-spacing: 0.05em;
+}
+.plate h2{
+  font-family: 'Shippori Mincho', serif;
+  font-weight: 800; font-size: 24px; margin:0; color: var(--iron);
+}
+.plate .rule{ flex:1; height:1px; background: linear-gradient(90deg, var(--stone), transparent); }
+
+/* ---------- CARD ---------- */
+.card{
+  background: var(--paper-2);
+  border: 1px solid rgba(43,41,36,0.1);
+  border-radius: 14px;
+  padding: 22px;
+  margin-bottom: 14px;
+}
+.grid2{ display:grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width:520px){ .grid2{ grid-template-columns: 1fr; } }
+.info-row{ padding: 10px 0; border-bottom: 1px dashed rgba(43,41,36,0.15); }
+.info-row:last-child{ border-bottom:none; }
+.info-label{
+  font-family:'JetBrains Mono',monospace; font-size: 11px; text-transform: uppercase;
+  letter-spacing: 0.08em; color: var(--rust); margin-bottom:4px;
+}
+.info-val{ font-weight:600; font-size: 15px; }
+.info-val.small{ font-weight:500; font-size: 14px; color:#4a463e; }
+
+/* ---------- TIMELINE ---------- */
+.tline-day-label{
+  font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:600;
+  color: var(--rust); letter-spacing:0.05em; margin-bottom:14px;
+}
+.tline{ position:relative; padding-left: 26px; }
+.tline::before{
+  content:''; position:absolute; left:7px; top:6px; bottom:6px; width:2px;
+  background: repeating-linear-gradient(180deg, var(--rust) 0 6px, transparent 6px 11px);
+}
+.tstep{ position:relative; margin-bottom:16px; }
+.tstep:last-child{ margin-bottom:0; }
+.tstep::before{
+  content:''; position:absolute; left:-26px; top:4px; width:14px; height:14px;
+  border-radius:50%; background: var(--paper-2); border:2px solid var(--rust);
+}
+.tstep .time{ font-family:'JetBrains Mono',monospace; font-weight:600; color: var(--rust); font-size:14px; }
+.tstep .desc{ font-size:14px; color:#4a463e; margin-top:2px; }
+
+/* ---------- DAY TABS ---------- */
+.tabs{ display:flex; gap:8px; margin-bottom: 16px; flex-wrap:wrap; }
+.tab{
+  font-family:'JetBrains Mono',monospace; font-size:13px; font-weight:500;
+  padding: 9px 16px; border-radius: 999px; cursor:pointer;
+  background: var(--paper); border: 1px solid rgba(43,41,36,0.15);
+  color: var(--stone); transition: all .15s ease; user-select:none;
+}
+.tab .d{ opacity:0.65; font-size:11px; }
+.tab.active{ background: var(--iron); color: var(--paper); border-color: var(--iron); }
+.day-panel{ display:none; }
+.day-panel.active{ display:block; animation: fadein .25s ease; }
+@keyframes fadein{ from{ opacity:0; transform:translateY(4px);} to{opacity:1; transform:translateY(0);} }
+
+.day-goal{
+  font-family:'Shippori Mincho',serif; font-weight:700; font-size:19px;
+  margin: 0 0 14px; color: var(--iron);
+  padding-left: 12px; border-left: 4px solid var(--rust);
+}
+.tag-list{ display:flex; flex-direction:column; gap:8px; margin: 0 0 16px; }
+.tag-item{ display:flex; align-items:flex-start; gap:10px; font-size:14.5px; }
+.tag-item .ico{
+  flex-shrink:0; width:20px; height:20px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center; font-size:11px; margin-top:1px;
+}
+.tag-item.ok .ico{ background: rgba(92,110,79,0.15); color: var(--moss); }
+.section-mini-label{
+  font-family:'JetBrains Mono',monospace; font-size:10.5px; text-transform:uppercase;
+  letter-spacing:0.08em; color: var(--stone); margin: 14px 0 8px;
+}
+.note-box{
+  background: rgba(147,179,182,0.15); border-left:3px solid var(--sky);
+  padding: 10px 14px; border-radius: 0 8px 8px 0; font-size:13.5px; color:#3d453f; margin-top:6px;
+}
+
+/* ---------- PACKING CHECKLIST ---------- */
+.gauge-wrap{
+  display:flex; align-items:center; gap:16px; margin-bottom: 20px;
+  background: var(--iron); border-radius: 14px; padding: 18px 20px; color: var(--paper);
+}
+.kettle{ width:52px; height:52px; flex-shrink:0; }
+.gauge-text{ flex:1; }
+.gauge-label{ font-family:'JetBrains Mono',monospace; font-size:11px; color: var(--stone-light); letter-spacing:0.05em; }
+.gauge-num{ font-family:'Shippori Mincho',serif; font-weight:800; font-size:26px; margin-top:2px; }
+.gauge-bar{ height:6px; border-radius: 999px; background: rgba(239,232,216,0.15); margin-top:8px; overflow:hidden; }
+.gauge-fill{ height:100%; background: linear-gradient(90deg, var(--rust), var(--rust-2)); border-radius:999px; transition: width .4s ease; width:0%; }
+.relock-btn{
+  font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:600;
+  background: rgba(239,232,216,0.1); color: var(--paper);
+  border: 1px solid rgba(239,232,216,0.25); border-radius:8px;
+  padding: 9px 14px; cursor:pointer; flex-shrink:0; white-space:nowrap;
+}
+.relock-btn:hover{ background: rgba(239,232,216,0.2); }
+
+.pack-cat{ margin-bottom: 18px; }
+.pack-cat-title{
+  font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:600;
+  color: var(--rust); text-transform:uppercase; letter-spacing:0.06em;
+  margin-bottom:10px; display:flex; align-items:center; gap:8px;
+}
+.pack-cat-title .rule{ flex:1; height:1px; background: rgba(43,41,36,0.12); }
+.pack-list{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:2px; }
+.pack-list li{
+  display:flex; align-items:center; gap:12px;
+  padding: 9px 8px; border-radius: 8px; cursor:pointer;
+  transition: background .12s ease;
+}
+.pack-list li:hover{ background: rgba(43,41,36,0.05); }
+.pack-list li .box{
+  width:19px; height:19px; border-radius:5px; flex-shrink:0;
+  border: 2px solid var(--stone); position:relative; transition: all .15s ease;
+}
+.pack-list li.checked .box{ background: var(--moss); border-color: var(--moss); }
+.pack-list li.checked .box::after{
+  content:''; position:absolute; left:5px; top:1px; width:5px; height:9px;
+  border-right:2px solid var(--paper); border-bottom:2px solid var(--paper);
+  transform: rotate(40deg);
+}
+.pack-list li .lbl{ font-size:14.5px; }
+.pack-list li.checked .lbl{ color: var(--stone); text-decoration: line-through; text-decoration-color: rgba(145,138,124,0.6); }
+.pack-note{ font-size:12.5px; color: var(--stone); margin: 4px 0 0 4px; font-style: italic; }
+.reset-btn{
+  font-family:'JetBrains Mono',monospace; font-size:12px; color: var(--rust);
+  background:none; border: 1px solid rgba(181,80,44,0.4); border-radius:8px;
+  padding: 8px 14px; cursor:pointer; margin-top: 6px;
+}
+.reset-btn:hover{ background: rgba(181,80,44,0.08); }
+
+/* ---------- MAIN GOALS ---------- */
+.goal-grid{ display:flex; flex-direction:column; gap:10px; }
+.goal-item{
+  display:flex; align-items:center; gap:14px;
+  background: var(--paper-2); border-radius: 12px; padding: 14px 16px;
+  border: 1px solid rgba(43,41,36,0.08);
+}
+.goal-item .badge{
+  font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:600;
+  background: var(--iron); color: var(--paper); border-radius:6px;
+  padding: 4px 8px; flex-shrink:0;
+}
+.goal-item .txt{ font-size:14.5px; font-weight:500; }
+
+footer{
+  text-align:center; margin-top: 50px; font-family:'JetBrains Mono',monospace;
+  font-size:11px; color: var(--stone); letter-spacing:0.05em;
+}
+
+/* ---------- EXPENSES & SOUVENIR LISTS ---------- */
+.expense-total-row{ display:flex; gap:10px; margin-bottom:20px; flex-wrap:wrap; }
+.expense-total-box{
+  flex:1; min-width: 120px; background: var(--iron); color: var(--paper);
+  border-radius: 12px; padding: 14px 16px;
+}
+.expense-total-box.grand{ background: var(--rust); }
+.et-label{
+  font-family:'JetBrains Mono',monospace; font-size:10.5px;
+  letter-spacing:0.06em; color: var(--stone-light); text-transform:uppercase;
+}
+.expense-total-box.grand .et-label{ color: rgba(239,232,216,0.85); }
+.et-num{ font-family:'Shippori Mincho',serif; font-weight:800; font-size:22px; margin-top:4px; }
+.expense-form, .souvenir-form{
+  display:flex; gap:8px; flex-wrap:wrap; margin-bottom:22px;
+  padding-bottom: 20px; border-bottom: 1px dashed rgba(43,41,36,0.15);
+}
+.expense-form select, .expense-form input,
+.souvenir-form select, .souvenir-form input{
+  font-family:'Zen Kaku Gothic New',sans-serif; font-size:14px;
+  border: 1px solid rgba(43,41,36,0.2); border-radius: 8px;
+  padding: 9px 12px; background: var(--paper); color: var(--ink);
+}
+.expense-form select, .souvenir-form select{ flex: 0 0 110px; }
+.expense-form input#expMemo{ flex: 1 1 140px; min-width: 100px; }
+.expense-form input#expAmount{ flex: 0 0 110px; font-family:'JetBrains Mono',monospace; }
+.souvenir-form input#souRecipient{ flex: 1 1 110px; min-width: 90px; }
+.souvenir-form input#souItem{ flex: 1 1 130px; min-width: 100px; }
+
+.expense-add-btn, .souvenir-add-btn{
+  font-family:'JetBrains Mono',monospace; font-size:13px; font-weight:600;
+  background: var(--iron); color: var(--paper); border:none; border-radius:8px;
+  padding: 9px 18px; cursor:pointer; flex-shrink:0;
+}
+.expense-add-btn:hover, .souvenir-add-btn:hover{ background: var(--rust); }
+
+.expense-lists{ display:grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+@media (max-width:520px){ .expense-lists{ grid-template-columns: 1fr; } }
+.expense-col-title{
+  font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:600;
+  color: var(--rust); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:10px;
+}
+.expense-list{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:6px; }
+.expense-list li{
+  display:flex; align-items:center; justify-content:space-between; gap:8px;
+  background: var(--paper); border-radius: 8px; padding: 9px 11px; font-size: 13.5px;
+}
+.expense-list li .ex-memo{ flex:1; overflow-wrap:anywhere; }
+.expense-list li .ex-amount{ font-family:'JetBrains Mono',monospace; font-weight:600; color: var(--iron); white-space:nowrap; }
+.expense-list li .ex-del{ background:none; border:none; color: var(--stone); cursor:pointer; font-size:15px; line-height:1; padding: 2px 4px; flex-shrink:0; }
+.expense-list li .ex-del:hover{ color: var(--rust); }
+.expense-empty{ font-size:13px; color: var(--stone); font-style: italic; padding: 8px 0; }
+.expense-shared-note{ font-size:12px; color: var(--stone); margin-top:16px; display:flex; align-items:center; gap:6px; }
+
+.pack-list li .sou-recipient{ font-weight:600; }
+.pack-list li .sou-item{ color:#4a463e; }
+.pack-list li.checked .sou-recipient,
+.pack-list li.checked .sou-item{ color: var(--stone); text-decoration: line-through; text-decoration-color: rgba(145,138,124,0.6); }
+.pack-list li .lbl-flex{ flex:1; }
+.pack-list li .ex-del{ margin-left: auto; }
+
+/* ---------- WEATHER ---------- */
+.weather-grid{ display:grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+@media (max-width:520px){ .weather-grid{ grid-template-columns: 1fr; } }
+.weather-loading{ grid-column: 1 / -1; font-size:13px; color: var(--stone); font-style: italic; padding: 8px 0; }
+.weather-card{
+  background: var(--paper); border-radius: 12px; padding: 16px 14px; text-align:center;
+  border: 1px solid rgba(43,41,36,0.08);
+}
+.weather-card .w-date{ font-family:'JetBrains Mono',monospace; font-size:11px; color: var(--rust); letter-spacing:0.05em; }
+.weather-card .w-icon{ font-size: 34px; margin: 8px 0 4px; }
+.weather-card .w-desc{ font-size:12.5px; color:#4a463e; margin-bottom:8px; }
+.weather-card .w-temps{ font-family:'Shippori Mincho',serif; font-weight:700; font-size:16px; }
+.weather-card .w-temps .lo{ color: var(--stone); font-weight:500; font-size:14px; }
+.weather-card .w-pop{ font-family:'JetBrains Mono',monospace; font-size:11px; color: var(--sky); margin-top:6px; }
+.weather-link-wrap{ text-align:center; margin-top:16px; }
+.weather-link-btn{
+  display:inline-flex; align-items:center; gap:6px;
+  font-size:13px; font-weight:600; color: var(--paper); background: var(--iron);
+  text-decoration:none; padding: 8px 16px; border-radius: 8px; transition: background .15s ease;
+}
+.weather-link-btn:hover{ background: var(--rust); }
+
+/* ---------- PHOTO LOG ---------- */
+.photo-form{
+  display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;
+  padding-bottom: 18px; border-bottom: 1px dashed rgba(43,41,36,0.15); align-items:center;
+}
+.photo-form input[type="text"]{
+  font-family:'Zen Kaku Gothic New',sans-serif; font-size:14px;
+  border: 1px solid rgba(43,41,36,0.2); border-radius: 8px;
+  padding: 9px 12px; background: var(--paper); color: var(--ink); flex: 1 1 140px; min-width: 100px;
+}
+.photo-form input[type="file"]{ font-size:13px; flex: 1 1 180px; }
+.photo-add-btn{
+  font-family:'JetBrains Mono',monospace; font-size:13px; font-weight:600;
+  background: var(--iron); color: var(--paper); border:none; border-radius:8px;
+  padding: 9px 18px; cursor:pointer; flex-shrink:0;
+}
+.photo-add-btn:hover{ background: var(--rust); }
+.photo-grid{ display:grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
+.photo-empty{ font-size:13px; color: var(--stone); font-style: italic; padding: 8px 0; grid-column: 1/-1; }
+.photo-card{
+  position:relative; border-radius: 12px; overflow:hidden; background: var(--paper);
+  border: 1px solid rgba(43,41,36,0.08);
+}
+.photo-card img{ width:100%; height:120px; object-fit:cover; display:block; }
+.photo-card .p-caption{ font-size:12px; padding: 8px 10px; color:#4a463e; overflow-wrap:anywhere; }
+.photo-card .p-del{
+  position:absolute; top:6px; right:6px; background: rgba(43,41,36,0.6); color: var(--paper);
+  border:none; border-radius:50%; width:22px; height:22px; cursor:pointer; font-size:14px; line-height:1;
+}
+.photo-card .p-del:hover{ background: var(--rust); }
+
+/* ---------- LOCK ---------- */
+.lock-inner{ text-align:center; padding: 20px 10px; }
+.lock-icon{ font-size: 28px; margin-bottom: 10px; }
+.lock-title{ font-family:'Shippori Mincho',serif; font-weight:700; font-size:17px; color: var(--iron); }
+.lock-sub{ font-size:13px; color: var(--stone); margin-top:4px; margin-bottom:18px; }
+.lock-form{ display:flex; gap:8px; justify-content:center; flex-wrap:wrap; }
+.lock-input{
+  font-family:'JetBrains Mono',monospace; font-size:15px; letter-spacing:0.2em;
+  text-align:center; width: 160px; padding: 10px 12px;
+  border: 1px solid rgba(43,41,36,0.25); border-radius: 8px;
+  background: var(--paper); color: var(--ink);
+}
+.lock-btn{
+  font-family:'JetBrains Mono',monospace; font-size:13px; font-weight:600;
+  background: var(--iron); color: var(--paper); border:none; border-radius:8px;
+  padding: 10px 18px; cursor:pointer;
+}
+.lock-btn:hover{ background: var(--rust); }
+.lock-error{ display:none; color: var(--rust); font-size:12.5px; margin-top:12px; font-family:'JetBrains Mono',monospace; }
+.lock-error.show{ display:block; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-bg">
+    <svg viewBox="0 0 800 420" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#2f7bc4"/>
+          <stop offset="45%" stop-color="#6fb8e6"/>
+          <stop offset="80%" stop-color="#bfe3e8"/>
+          <stop offset="100%" stop-color="#eaf3d6"/>
+        </linearGradient>
+        <linearGradient id="farhill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#7fa9c9"/>
+          <stop offset="100%" stop-color="#a9c9b6"/>
+        </linearGradient>
+        <linearGradient id="mtn" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#3f7d57"/>
+          <stop offset="100%" stop-color="#5f9c68"/>
+        </linearGradient>
+        <linearGradient id="hill1" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#4f9d5c"/>
+          <stop offset="100%" stop-color="#3d7f49"/>
+        </linearGradient>
+        <linearGradient id="hill2" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#a3c93f"/>
+          <stop offset="100%" stop-color="#7fae33"/>
+        </linearGradient>
+      </defs>
+
+      <rect x="0" y="0" width="800" height="420" fill="url(#sky)"/>
+      <circle cx="640" cy="90" r="120" fill="#ffe9a8" opacity="0.35"/>
+      <circle cx="640" cy="90" r="46" fill="#fff3c4"/>
+
+      <path d="M120 70 q10 -10 20 0 q10 -10 20 0" stroke="#2b2924" stroke-width="2.5" fill="none" opacity="0.5"/>
+      <path d="M180 100 q8 -8 16 0 q8 -8 16 0" stroke="#2b2924" stroke-width="2.5" fill="none" opacity="0.4"/>
+
+      <path d="M0 220 Q150 170 300 210 T600 200 T800 215 V420 H0 Z" fill="url(#farhill)" opacity="0.55"/>
+      <path d="M330 260 L460 90 L470 90 L600 260 Z" fill="url(#mtn)"/>
+      <path d="M445 118 L460 90 L470 90 L487 122 L468 112 Z" fill="#f4f7ee" opacity="0.9"/>
+      <path d="M0 270 Q200 235 400 265 T800 250 V420 H0 Z" fill="url(#hill1)"/>
+      <path d="M0 320 Q220 290 440 315 T800 305 V420 H0 Z" fill="url(#hill2)"/>
+
+      <g opacity="0.25" stroke="#2b2924" stroke-width="1.5">
+        <path d="M0 345 Q220 320 440 345 T800 335"/>
+        <path d="M0 365 Q220 342 440 365 T800 357"/>
+        <path d="M0 385 Q220 364 440 385 T800 379"/>
+      </g>
+    </svg>
+  </div>
+  <div class="hero-scrim"></div>
+  <div class="rivets"><span></span><span></span><span></span></div>
+  <div class="hero-inner">
+    <div class="eyebrow">Iwate Trip Log</div>
+    <h1 class="title">岩手旅行
+      <small>まったり・のんびり／予定は詰め込まない</small>
+    </h1>
+    <div class="hero-dates">
+      <div class="date-chip"><b>8/8 – 8/10</b> ・ 2泊3日</div>
+      <div class="date-chip">宿：ダイワロイネットホテル盛岡</div>
+      <div class="date-chip">移動：新幹線＋公共交通機関</div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- 1. 基本情報 -->
+  <div class="plate"><span class="num">01</span><h2>基本情報</h2><div class="rule"></div></div>
+  <div class="card">
+    <div class="grid2">
+      <div class="info-row"><div class="info-label">日程</div><div class="info-val">8/8（土）〜8/10（月）</div></div>
+      <div class="info-row"><div class="info-label">宿泊先</div><div class="info-val small">ダイワロイネットホテル盛岡</div></div>
+      <div class="info-row"><div class="info-label">移動手段</div><div class="info-val small">新幹線＋公共交通機関</div></div>
+    </div>
+    <div class="note-box">夏場なので長時間の徒歩移動は避ける。ゆったりペースを最優先。</div>
+  </div>
+
+  <!-- 2. 旅の目的 -->
+  <div class="plate"><span class="num">02</span><h2>旅の目的</h2><div class="rule"></div></div>
+  <div class="card">
+    <div class="goal-grid">
+      <div class="goal-item"><div class="badge">01</div><div class="txt">岩手をのんびり楽しむ</div></div>
+      <div class="goal-item"><div class="badge">02</div><div class="txt">イシツブテ公園でイワンコを見る</div></div>
+      <div class="goal-item"><div class="badge">03</div><div class="txt">盛岡冷麺と焼肉を食べる（盛楼閣）</div></div>
+      <div class="goal-item"><div class="badge">04</div><div class="txt">ブランド牛（紫波もちもち牛 or 前沢牛）を食べる</div></div>
+    </div>
+  </div>
+
+  <!-- 3. 天気 -->
+  <div class="plate"><span class="num">03</span><h2>天気</h2><div class="rule"></div></div>
+  <div class="card">
+    <div class="weather-grid" id="weatherGrid">
+      <div class="weather-loading">天気情報を取得中…</div>
+    </div>
+    <div class="weather-link-wrap">
+      <a href="https://www.google.com/search?q=%E5%B2%A1%E6%89%8B%E7%9C%8C+%E7%9B%9B%E2%85%88%E5%B8%82+%E5%A4%A9%E6%B0%97" target="_blank" rel="noopener noreferrer" class="weather-link-btn">
+        🔍 Googleで岩手・盛岡の詳しい天気を見る
+      </a>
+    </div>
+  </div>
+
+  <!-- 4. 移動 -->
+  <div class="plate"><span class="num">04</span><h2>移動</h2><div class="rule"></div></div>
+  <div class="card">
+    <div class="tline-day-label">8/8（1日目）</div>
+    <div class="tline">
+      <div class="tstep"><div class="time">5:00頃</div><div class="desc">出発</div></div>
+      <div class="tstep"><div class="time">6:00</div><div class="desc">新幹線 発</div></div>
+      <div class="tstep"><div class="time">8:13</div><div class="desc">盛岡 着</div></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="tline-day-label">8/10（3日目）</div>
+    <div class="tline">
+      <div class="tstep"><div class="time">17:16</div><div class="desc">新幹線 発</div></div>
+      <div class="tstep"><div class="time">19:32</div><div class="desc">東京駅 着</div></div>
+    </div>
+  </div>
+
+  <!-- 5. 旅程 -->
+  <div class="plate"><span class="num">05</span><h2>旅程</h2><div class="rule"></div></div>
+  <div class="tabs" id="dayTabs">
+    <div class="tab active" data-day="1">8/8 <span class="d">1日目</span></div>
+    <div class="tab" data-day="2">8/9 <span class="d">2日目</span></div>
+    <div class="tab" data-day="3">8/10 <span class="d">3日目</span></div>
+  </div>
+
+  <div class="card">
+    <div class="day-panel active" id="day1">
+      <div class="day-goal">盛岡グルメを楽しむ日</div>
+      <div class="tag-list">
+        <div class="tag-item ok"><div class="ico">✓</div><div>ホテルチェックイン（15時）までは観光</div></div>
+        <div class="tag-item ok"><div class="ico">✓</div><div>夜は盛楼閣でごはん</div></div>
+      </div>
+      <div class="section-mini-label">Memo</div>
+      <div class="note-box">盛岡到着〜15時チェックインまでは観光にあてる。予定は詰めすぎない。</div>
+    </div>
+
+    <div class="day-panel" id="day2">
+      <div class="day-goal">イシツブテ公園＆イワンコを見る日</div>
+      <div class="tag-list">
+        <div class="tag-item ok"><div class="ico">✓</div><div>イシツブテ公園を訪問</div></div>
+        <div class="tag-item ok"><div class="ico">✓</div><div>イワンコを見る</div></div>
+        <div class="tag-item ok"><div class="ico">✓</div><div>ちいかわコラボ会</div></div>
+      </div>
+      <div class="section-mini-label">Memo</div>
+      <div class="note-box">2日目は自由度高め。</div>
+    </div>
+
+    <div class="day-panel" id="day3">
+      <div class="day-goal">ブランド牛を食べて帰る日</div>
+      <div class="tag-list">
+        <div class="tag-item ok"><div class="ico">✓</div><div>紫波でブランド牛を食べる</div></div>
+        <div class="tag-item ok"><div class="ico">✓</div><div>お土産を買う</div></div>
+      </div>
+      <div class="section-mini-label">Memo</div>
+      <div class="note-box">お夕飯は東京で。</div>
+    </div>
+  </div>
+
+  <!-- 6. フォトログ -->
+  <div class="plate"><span class="num">06</span><h2>フォトログ</h2><div class="rule"></div></div>
+  <div class="card">
+    <div class="photo-form">
+      <input type="file" id="photoInput" accept="image/*">
+      <input type="text" id="photoCaption" placeholder="ひとこと（任意）">
+      <button class="photo-add-btn" id="photoAddBtn">追加</button>
+    </div>
+    <div class="photo-grid" id="photoGrid">
+      <div class="photo-empty">まだ写真がありません</div>
+    </div>
+    <div class="expense-shared-note">※ フォトログはサイトを見ている人全員で共有されます</div>
+  </div>
+
+  <!-- 7. 金額メモ -->
+  <div class="plate"><span class="num">07</span><h2>金額メモ</h2><div class="rule"></div></div>
+  <div class="card">
+    <div class="expense-total-row">
+      <div class="expense-total-box"><div class="et-label">わたる用</div><div class="et-num" id="totalSelf">¥0</div></div>
+      <div class="expense-total-box"><div class="et-label">るきな用</div><div class="et-num" id="totalTorukina">¥0</div></div>
+      <div class="expense-total-box grand"><div class="et-label">総合計</div><div class="et-num" id="totalAll">¥0</div></div>
+    </div>
+
+    <div class="expense-form">
+      <select id="expCategory">
+        <option value="self">わたる用</option>
+        <option value="torukina">るきな用</option>
+      </select>
+      <input type="text" id="expMemo" placeholder="何に使った？">
+      <input type="number" id="expAmount" placeholder="金額" inputmode="numeric" min="0">
+      <button class="expense-add-btn" id="expAddBtn">追加</button>
+    </div>
+
+    <div class="expense-lists">
+      <div class="expense-col">
+        <div class="expense-col-title">わたる用</div>
+        <ul class="expense-list" id="listSelf"></ul>
+      </div>
+      <div class="expense-col">
+        <div class="expense-col-title">るきな用</div>
+        <ul class="expense-list" id="listTorukina"></ul>
+      </div>
+    </div>
+
+    <div class="expense-shared-note">※ この金額メモはサイトを見ている人全員で共有されます</div>
+  </div>
+
+  <!-- 8. お土産チェックリスト -->
+  <div class="plate"><span class="num">08</span><h2>お土産チェックリスト</h2><div class="rule"></div></div>
+  <div class="card">
+    <div class="souvenir-form">
+      <select id="souCategory">
+        <option value="self">わたる用</option>
+        <option value="torukina">るきな用</option>
+      </select>
+      <input type="text" id="souRecipient" placeholder="誰に">
+      <input type="text" id="souItem" placeholder="何を">
+      <button class="souvenir-add-btn" id="souAddBtn">追加</button>
+    </div>
+    <div class="expense-lists">
+      <div class="expense-col">
+        <div class="expense-col-title">わたる用</div>
+        <ul class="pack-list" id="souListSelf"></ul>
+      </div>
+      <div class="expense-col">
+        <div class="expense-col-title">るきな用</div>
+        <ul class="pack-list" id="souListTorukina"></ul>
+      </div>
+    </div>
+    <div class="expense-shared-note">※ お土産チェックリストはサイトを見ている人全員で共有されます</div>
+  </div>
+
+  <!-- 9. 持ち物チェックリスト -->
+  <div class="plate"><span class="num">09</span><h2>持ち物チェックリスト</h2><div class="rule"></div></div>
+
+  <div class="card" id="lockCard">
+    <div class="lock-inner">
+      <div class="lock-icon">🔒</div>
+      <div class="lock-title">この先はわたる専用です</div>
+      <div class="lock-sub">パスワードを入力して表示</div>
+      <div class="lock-form">
+        <input type="password" id="lockInput" class="lock-input" inputmode="numeric" maxlength="8" placeholder="password">
+        <button id="lockBtn" class="lock-btn">開く</button>
+      </div>
+      <div class="lock-error" id="lockError">パスワードが違います</div>
+    </div>
+  </div>
+
+  <div id="packingSection" style="display:none;">
+    <div class="gauge-wrap">
+      <svg class="kettle" viewBox="0 0 64 64" fill="none">
+        <ellipse cx="32" cy="46" rx="20" ry="14" fill="#3d3a33" stroke="#d97a4f" stroke-width="2"/>
+        <path d="M14 40 C10 30, 14 20, 24 16" stroke="#d97a4f" stroke-width="2" fill="none"/>
+        <path d="M46 20 C52 24, 50 32, 44 34" stroke="#d97a4f" stroke-width="2" fill="none"/>
+        <ellipse cx="32" cy="18" rx="6" ry="3" fill="#2b2924" stroke="#d97a4f" stroke-width="1.5"/>
+      </svg>
+      <div class="gauge-text">
+        <div class="gauge-label">PACKING PROGRESS</div>
+        <div class="gauge-num" id="gaugeNum">0 / 0</div>
+        <div class="gauge-bar"><div class="gauge-fill" id="gaugeFill"></div></div>
+      </div>
+      <button id="relockBtn" class="relock-btn" title="もう一度カギをかける">🔒 ロック</button>
+    </div>
+
+    <div class="card" id="packingCard"></div>
+  </div>
+
+  <footer>岩手旅行 8/8 – 8/10</footer>
+</div>
+
+<script>
+// ---- Day tabs ----
+document.querySelectorAll('.tab').forEach(tab=>{
+  tab.addEventListener('click', ()=>{
+    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+    document.querySelectorAll('.day-panel').forEach(p=>p.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById('day'+tab.dataset.day).classList.add('active');
+  });
+});
+
+// ---- Lock gate ----
+const PACKING_PASSWORD = '2480';
+const lockInput = document.getElementById('lockInput');
+const lockBtn = document.getElementById('lockBtn');
+const lockError = document.getElementById('lockError');
+const lockCard = document.getElementById('lockCard');
+const packingSection = document.getElementById('packingSection');
+
+function tryUnlock(){
+  if(lockInput.value === PACKING_PASSWORD){
+    lockCard.style.display = 'none';
+    packingSection.style.display = 'block';
+    load();
+  }else{
+    lockError.classList.add('show');
+    lockInput.value = '';
+    lockInput.focus();
+  }
+}
+lockBtn.addEventListener('click', tryUnlock);
+lockInput.addEventListener('keydown', (e)=>{ if(e.key === 'Enter') tryUnlock(); });
+
+const relockBtn = document.getElementById('relockBtn');
+relockBtn.addEventListener('click', ()=>{
+  packingSection.style.display = 'none';
+  lockCard.style.display = 'block';
+  lockError.classList.remove('show');
+  lockInput.value = '';
+});
+
+// ---- Packing checklist ----
+const categories = [
+  { name: '貴重品', items: ['財布','スマホ'] },
+  { name: '電子機器', items: ['モバイルバッテリー','充電器','ポケモンGO+Plus','Switch2','イヤホン'] },
+  { name: '服', items: ['半袖シャツ ×3枚','羽織 ×3着','長ズボン ×2本（部屋着込み）','靴下 ×3足','パンツ ×3枚'], note: '専用の部屋着は持たず、外出できる服を部屋着としても使う' },
+  { name: 'スキンケア・衛生', items: ['リードル700','化粧水','乳液','日焼け止め','洗顔料','汗拭きシート'] },
+  { name: 'その他', items: ['折り畳み傘','袋（使用済み衣類など）'] },
+];
+
+const allIds = [];
+categories.forEach((cat, ci)=> cat.items.forEach((_, ii)=> allIds.push(ci+'-'+ii)));
+let checkedState = {};
+
+function render(){
+  const card = document.getElementById('packingCard');
+  card.innerHTML = '';
+  categories.forEach((cat, ci)=>{
+    const catDiv = document.createElement('div');
+    catDiv.className = 'pack-cat';
+    catDiv.innerHTML = `<div class="pack-cat-title">${cat.name}<div class="rule"></div></div>`;
+    const ul = document.createElement('ul');
+    ul.className = 'pack-list';
+    cat.items.forEach((item, ii)=>{
+      const id = ci+'-'+ii;
+      const li = document.createElement('li');
+      li.dataset.id = id;
+      if(checkedState[id]) li.classList.add('checked');
+      li.innerHTML = `<div class="box"></div><div class="lbl">${item}</div>`;
+      li.addEventListener('click', ()=> toggle(id));
+      ul.appendChild(li);
+    });
+    catDiv.appendChild(ul);
+    if(cat.note){
+      const note = document.createElement('div');
+      note.className = 'pack-note';
+      note.textContent = '※ ' + cat.note;
+      catDiv.appendChild(note);
+    }
+    card.appendChild(catDiv);
+  });
+  const resetBtn = document.createElement('button');
+  resetBtn.className = 'reset-btn';
+  resetBtn.textContent = 'すべてリセット';
+  resetBtn.addEventListener('click', resetAll);
+  card.appendChild(resetBtn);
+
+  updateGauge();
+}
+
+function updateGauge(){
+  const total = allIds.length;
+  const done = allIds.filter(id=>checkedState[id]).length;
+  document.getElementById('gaugeNum').textContent = done + ' / ' + total;
+  document.getElementById('gaugeFill').style.width = (total? (done/total*100):0) + '%';
+}
+
+async function toggle(id){
+  checkedState[id] = !checkedState[id];
+  const li = document.querySelector(`.pack-list li[data-id="${id}"]`);
+  if(li) li.classList.toggle('checked');
+  updateGauge();
+  await save();
+}
+
+async function resetAll(){
+  checkedState = {};
+  render();
+  await save();
+}
+
+async function save(){
+  try{ await window.storage.set('iwate-trip-packing', JSON.stringify(checkedState), false); }
+  catch(e){ console.error('save failed', e); }
+}
+
+async function load(){
+  try{
+    const res = await window.storage.get('iwate-trip-packing', false);
+    if(res && res.value){ checkedState = JSON.parse(res.value); }
+  }catch(e){ }
+  render();
+}
+
+// ---- Expense memo ----
+let expenses = [];
+const expListSelf = document.getElementById('listSelf');
+const expListTorukina = document.getElementById('listTorukina');
+const expMemoInput = document.getElementById('expMemo');
+const expAmountInput = document.getElementById('expAmount');
+const expCategorySelect = document.getElementById('expCategory');
+
+function fmtYen(n){ return '¥' + n.toLocaleString('ja-JP'); }
+
+function renderExpenses(){
+  const selfItems = expenses.filter(e => e.category === 'self');
+  const torukinaItems = expenses.filter(e => e.category === 'torukina');
+
+  function buildList(el, items){
+    el.innerHTML = '';
+    if(items.length === 0){
+      const empty = document.createElement('li');
+      empty.className = 'expense-empty';
+      empty.textContent = 'まだ記録がありません';
+      el.appendChild(empty);
+      return;
+    }
+    items.forEach(item=>{
+      const li = document.createElement('li');
+      const memoSpan = document.createElement('span');
+      memoSpan.className = 'ex-memo';
+      memoSpan.textContent = item.memo || '（メモなし）';
+      const amountSpan = document.createElement('span');
+      amountSpan.className = 'ex-amount';
+      amountSpan.textContent = fmtYen(item.amount);
+      const delBtn = document.createElement('button');
+      delBtn.className = 'ex-del';
+      delBtn.textContent = '×';
+      delBtn.addEventListener('click', ()=> deleteExpense(item.id));
+      li.appendChild(memoSpan);
+      li.appendChild(amountSpan);
+      li.appendChild(delBtn);
+      el.appendChild(li);
+    });
+  }
+  buildList(expListSelf, selfItems);
+  buildList(expListTorukina, torukinaItems);
+
+  const totalSelf = selfItems.reduce((s,e)=> s + e.amount, 0);
+  const totalTorukina = torukinaItems.reduce((s,e)=> s + e.amount, 0);
+  document.getElementById('totalSelf').textContent = fmtYen(totalSelf);
+  document.getElementById('totalTorukina').textContent = fmtYen(totalTorukina);
+  document.getElementById('totalAll').textContent = fmtYen(totalSelf + totalTorukina);
+}
+
+async function saveExpenses(){
+  try{ await window.storage.set('iwate-trip-expenses', JSON.stringify(expenses), true); }
+  catch(e){ console.error('save failed', e); }
+}
+
+async function loadExpenses(){
+  try{
+    const res = await window.storage.get('iwate-trip-expenses', true);
+    if(res && res.value){ expenses = JSON.parse(res.value); }
+  }catch(e){ }
+  renderExpenses();
+}
+
+async function addExpense(){
+  const amount = parseInt(expAmountInput.value, 10);
+  if(!amount || amount <= 0){ expAmountInput.focus(); return; }
+  expenses.push({
+    id: Date.now() + '-' + Math.random().toString(36).slice(2, 7),
+    memo: expMemoInput.value.trim(),
+    amount: amount,
+    category: expCategorySelect.value,
+  });
+  expMemoInput.value = '';
+  expAmountInput.value = '';
+  renderExpenses();
+  await saveExpenses();
+}
+
+async function deleteExpense(id){
+  expenses = expenses.filter(e => e.id !== id);
+  renderExpenses();
+  await saveExpenses();
+}
+
+document.getElementById('expAddBtn').addEventListener('click', addExpense);
+loadExpenses();
+
+// ---- Weather ----
+const WMO_MAP = {
+  0: ['☀️','快晴'], 1: ['🌤️','晴れ'], 2: ['⛅','くもり時々晴れ'], 3: ['☁️','くもり'],
+  45: ['🌫️','霧'], 48: ['🌫️','霧'],
+  51: ['🌦️','弱い霧雨'], 53: ['🌦️','霧雨'], 55: ['🌧️','強い霧雨'],
+  61: ['🌦️','弱い雨'], 63: ['🌧️','雨'], 65: ['🌧️','強い雨'],
+  71: ['🌨️','弱い雪'], 73: ['🌨️','雪'], 75: ['❄️','強い雪'],
+  80: ['🌦️','にわか雨'], 81: ['🌧️','にわか雨'], 82: ['⛈️','激しいにわか雨'],
+  95: ['⛈️','雷雨'], 96: ['⛈️','雷雨（雹）'], 99: ['⛈️','激しい雷雨'],
+};
+
+async function loadWeather(){
+  const grid = document.getElementById('weatherGrid');
+  try{
+    const url = 'https://api.open-meteo.com/v1/forecast?latitude=39.7036&longitude=141.1527&daily=weathercode,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTokyo&start_date=2026-08-08&end_date=2026-08-10';
+    const res = await fetch(url);
+    if(!res.ok) throw new Error('fetch failed');
+    const data = await res.json();
+    grid.innerHTML = '';
+    data.daily.time.forEach((dateStr, i)=>{
+      const code = data.daily.weathercode[i];
+      const [icon, desc] = WMO_MAP[code] || ['❓','不明'];
+      const hi = Math.round(data.daily.temperature_2m_max[i]);
+      const lo = Math.round(data.daily.temperature_2m_min[i]);
+      const pop = data.daily.precipitation_probability_max[i];
+      const d = new Date(dateStr);
+      const label = (d.getMonth()+1) + '/' + d.getDate();
+      const card = document.createElement('div');
+      card.className = 'weather-card';
+      card.innerHTML = `
+        <div class="w-date">${label}</div>
+        <div class="w-icon">${icon}</div>
+        <div class="w-desc">${desc}</div>
+        <div class="w-temps">${hi}° <span class="lo">/ ${lo}°</span></div>
+        <div class="w-pop">☂ ${pop}%</div>
+      `;
+      grid.appendChild(card);
+    });
+  }catch(e){
+    grid.innerHTML = '<div class="weather-loading">天気情報を取得できませんでした</div>';
+  }
+}
+loadWeather();
+
+// ---- Souvenir checklist ----
+let souvenirs = [];
+const souListSelf = document.getElementById('souListSelf');
+const souListTorukina = document.getElementById('souListTorukina');
+const souCategorySelect = document.getElementById('souCategory');
+const souRecipientInput = document.getElementById('souRecipient');
+const souItemInput = document.getElementById('souItem');
+
+function renderSouvenirs(){
+  const selfItems = souvenirs.filter(s => s.category === 'self' || !s.category);
+  const torukinaItems = souvenirs.filter(s => s.category === 'torukina');
+
+  function buildSouList(el, items){
+    el.innerHTML = '';
+    if(items.length === 0){
+      const empty = document.createElement('li');
+      empty.className = 'expense-empty';
+      empty.textContent = 'まだ記録がありません';
+      el.appendChild(empty);
+      return;
+    }
+    items.forEach(item=>{
+      const li = document.createElement('li');
+      if(item.checked) li.classList.add('checked');
+      const box = document.createElement('div');
+      box.className = 'box';
+      const lbl = document.createElement('div');
+      lbl.className = 'lbl-flex';
+      lbl.innerHTML = `<span class="sou-recipient">${item.recipient || '（誰か未定）'}</span> — <span class="sou-item">${item.item || '（品物未定）'}</span>`;
+      const delBtn = document.createElement('button');
+      delBtn.className = 'ex-del';
+      delBtn.textContent = '×';
+      delBtn.addEventListener('click', (ev)=>{ ev.stopPropagation(); deleteSouvenir(item.id); });
+      li.appendChild(box);
+      li.appendChild(lbl);
+      li.appendChild(delBtn);
+      li.addEventListener('click', ()=> toggleSouvenir(item.id));
+      el.appendChild(li);
+    });
+  }
+  buildSouList(souListSelf, selfItems);
+  buildSouList(souListTorukina, torukinaItems);
+}
+
+async function saveSouvenirs(){
+  try{ await window.storage.set('iwate-trip-souvenirs', JSON.stringify(souvenirs), true); }
+  catch(e){ console.error('save failed', e); }
+}
+
+async function loadSouvenirs(){
+  try{
+    const res = await window.storage.get('iwate-trip-souvenirs', true);
+    if(res && res.value){ souvenirs = JSON.parse(res.value); }
+  }catch(e){ }
+  renderSouvenirs();
+}
+
+async function addSouvenir(){
+  const recipient = souRecipientInput.value.trim();
+  const item = souItemInput.value.trim();
+  if(!recipient && !item) return;
+  souvenirs.push({
+    id: Date.now()+'-'+Math.random().toString(36).slice(2,7),
+    category: souCategorySelect.value,
+    recipient, item, checked: false
+  });
+  souRecipientInput.value = '';
+  souItemInput.value = '';
+  renderSouvenirs();
+  await saveSouvenirs();
+}
+
+async function toggleSouvenir(id){
+  const item = souvenirs.find(s=>s.id===id);
+  if(item) item.checked = !item.checked;
+  renderSouvenirs();
+  await saveSouvenirs();
+}
+
+async function deleteSouvenir(id){
+  souvenirs = souvenirs.filter(s=>s.id!==id);
+  renderSouvenirs();
+  await saveSouvenirs();
+}
+
+document.getElementById('souAddBtn').addEventListener('click', addSouvenir);
+loadSouvenirs();
+
+// ---- Photo log ----
+let photos = [];
+const photoGrid = document.getElementById('photoGrid');
+const photoInput = document.getElementById('photoInput');
+const photoCaptionInput = document.getElementById('photoCaption');
+
+function renderPhotos(){
+  photoGrid.innerHTML = '';
+  if(photos.length === 0){
+    const empty = document.createElement('div');
+    empty.className = 'photo-empty';
+    empty.textContent = 'まだ写真がありません';
+    photoGrid.appendChild(empty);
+    return;
+  }
+  photos.forEach(p=>{
+    const card = document.createElement('div');
+    card.className = 'photo-card';
+    const img = document.createElement('img');
+    img.src = p.data;
+    img.alt = p.caption || '旅の写真';
+    const cap = document.createElement('div');
+    cap.className = 'p-caption';
+    cap.textContent = p.caption || '';
+    const delBtn = document.createElement('button');
+    delBtn.className = 'p-del';
+    delBtn.textContent = '×';
+    delBtn.addEventListener('click', ()=> deletePhoto(p.id));
+    card.appendChild(img);
+    if(p.caption) card.appendChild(cap);
+    card.appendChild(delBtn);
+    photoGrid.appendChild(card);
+  });
+}
+
+async function savePhotos(){
+  try{ await window.storage.set('iwate-trip-photos', JSON.stringify(photos), true); }
+  catch(e){ console.error('save failed', e); }
+}
+
+async function loadPhotos(){
+  try{
+    const res = await window.storage.get('iwate-trip-photos', true);
+    if(res && res.value){ photos = JSON.parse(res.value); }
+  }catch(e){ }
+  renderPhotos();
+}
+
+function resizeImage(file){
+  return new Promise((resolve, reject)=>{
+    const reader = new FileReader();
+    reader.onload = (e)=>{
+      const img = new Image();
+      img.onload = ()=>{
+        const maxW = 700;
+        const scale = Math.min(1, maxW / img.width);
+        const canvas = document.createElement('canvas');
+        canvas.width = img.width * scale;
+        canvas.height = img.height * scale;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        resolve(canvas.toDataURL('image/jpeg', 0.65));
+      };
+      img.onerror = reject;
+      img.src = e.target.result;
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+async function addPhoto(){
+  const file = photoInput.files[0];
+  if(!file) return;
+  try{
+    const dataUrl = await resizeImage(file);
+    photos.push({ id: Date.now()+'-'+Math.random().toString(36).slice(2,7), data: dataUrl, caption: photoCaptionInput.value.trim() });
+    photoInput.value = '';
+    photoCaptionInput.value = '';
+    renderPhotos();
+    await savePhotos();
+  }catch(e){ console.error('photo add failed', e); }
+}
+
+async function deletePhoto(id){
+  photos = photos.filter(p=>p.id!==id);
+  renderPhotos();
+  await savePhotos();
+}
+
+document.getElementById('photoAddBtn').addEventListener('click', addPhoto);
+loadPhotos();
+</script>
+
+</body>
+</html>
